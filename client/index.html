@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Connect - Centralized NGO Management & Donation Platform</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">NGO<span>Connect</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="/index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/ngos.html">NGOs</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/about.html">About</a></li>
+      </ul>
+      <div id="nav-auth-btns" class="d-flex gap-2">
+        <a href="/pages/login.html" class="btn btn-outline-primary btn-sm">Login</a>
+        <a href="/pages/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="nav-user-menu" class="d-none dropdown">
+        <button class="btn btn-outline-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle me-1"></i><span id="nav-user-name"></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#" id="dash-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logout-btn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-badges mb-4">
+          <span class="badge bg-white bg-opacity-25 text-white">🌟 Trusted Platform</span>
+          <span class="badge bg-white bg-opacity-25 text-white">✓ Verified NGOs</span>
+          <span class="badge bg-white bg-opacity-25 text-white">💰 Transparent Donations</span>
+        </div>
+        <h1>Empowering NGOs.<br>Enabling Change.</h1>
+        <p class="mb-4">Connect with verified NGOs, fund impactful campaigns, and track your donations with full transparency. Every rupee counts.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/pages/ngos.html" class="btn btn-light btn-lg fw-bold text-primary">
+            <i class="bi bi-building me-2"></i>Explore NGOs
+          </a>
+          <a href="/pages/register.html" class="btn btn-outline-light btn-lg fw-bold">
+            <i class="bi bi-heart me-2"></i>Start Donating
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block text-center">
+        <div style="font-size:12rem;line-height:1;opacity:.85;">🤝</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="stat-card border-end">
+          <span class="stat-number" id="stat-ngos">—</span>
+          <p class="stat-label">Registered NGOs</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card border-end">
+          <span class="stat-number" id="stat-campaigns">—</span>
+          <p class="stat-label">Active Campaigns</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card border-end">
+          <span class="stat-number" id="stat-donors">—</span>
+          <p class="stat-label">Generous Donors</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <span class="stat-number text-success" id="stat-raised">—</span>
+          <p class="stat-label">Total Raised</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED NGOs -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Featured NGOs</h2>
+      <div class="section-divider mx-auto"></div>
+      <p>Discover verified NGOs making a real difference</p>
+    </div>
+    <div class="row" id="featured-ngos">
+      <div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div></div>
+    </div>
+    <div class="text-center mt-3">
+      <a href="/pages/ngos.html" class="btn btn-outline-primary btn-lg">View All NGOs <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CAMPAIGNS -->
+<section>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Active Campaigns</h2>
+      <div class="section-divider mx-auto"></div>
+      <p>Fund campaigns that matter to you</p>
+    </div>
+    <div class="row" id="featured-campaigns">
+      <div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>How It Works</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="card p-4 h-100 border-0 shadow-sm">
+          <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+          <h5 class="fw-bold">Discover NGOs</h5>
+          <p class="text-muted">Browse and search through our database of verified, trusted NGOs across all categories.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100 border-0 shadow-sm">
+          <div style="font-size:3rem;margin-bottom:1rem;">💳</div>
+          <h5 class="fw-bold">Donate Securely</h5>
+          <p class="text-muted">Make secure donations to campaigns you care about and get instant confirmation.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 h-100 border-0 shadow-sm">
+          <div style="font-size:3rem;margin-bottom:1rem;">📊</div>
+          <h5 class="fw-bold">Track Impact</h5>
+          <p class="text-muted">Monitor how your donations are used with full transparency through your personal dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Make a Difference?</h2>
+    <p class="lead opacity-90 mb-4">Join thousands of donors supporting verified NGOs across India</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="/pages/register.html?role=donor" class="btn btn-light btn-lg fw-bold text-primary">
+        <i class="bi bi-heart-fill me-2"></i>Become a Donor
+      </a>
+      <a href="/pages/register.html?role=ngo" class="btn btn-outline-light btn-lg fw-bold">
+        <i class="bi bi-building me-2"></i>Register Your NGO
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5>NGO<span style="color:#10b981;">Connect</span></h5>
+        <p style="color:rgba(255,255,255,.6);font-size:.9rem;">A centralized platform connecting NGOs, donors, and administrators for transparent, impactful giving.</p>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h5>Platform</h5>
+        <a href="/pages/ngos.html">Browse NGOs</a>
+        <a href="/pages/about.html">About Us</a>
+        <a href="/pages/register.html">Join Us</a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h5>For NGOs</h5>
+        <a href="/pages/register.html?role=ngo">Register NGO</a>
+        <a href="/pages/ngo-dashboard.html">NGO Dashboard</a>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h5>Contact</h5>
+        <p style="color:rgba(255,255,255,.6);font-size:.9rem;">
+          <i class="bi bi-envelope me-2"></i>support@ngoconnect.in<br>
+          <i class="bi bi-telephone me-2"></i>+91 98765 43210<br>
+          <i class="bi bi-geo-alt me-2"></i>New Delhi, India
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <p class="mb-0">&copy; 2024 NGOConnect. All rights reserved. Built with ❤️ for social good.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ngo.js"></script>
+<script src="js/campaign.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Dashboard link
+  const user = getUser();
+  const dashLink = document.getElementById('dash-link');
+  if (dashLink && user) {
+    const routes = { admin: '/pages/admin-dashboard.html', ngo: '/pages/ngo-dashboard.html', donor: '/pages/donor-dashboard.html' };
+    dashLink.href = routes[user.role] || '/index.html';
+  }
+
+  // Load stats + featured content
+  try {
+    const [ngoRes, campaignRes] = await Promise.all([
+      ngoAPI.getAll({ verified: 'true' }),
+      campaignAPI.getAll({ status: 'active' })
+    ]);
+
+    document.getElementById('stat-ngos').textContent = ngoRes.count;
+    document.getElementById('stat-campaigns').textContent = campaignRes.count;
+
+    const totalRaised = campaignRes.campaigns.reduce((s, c) => s + c.raisedAmount, 0);
+    document.getElementById('stat-raised').textContent = formatCurrency(totalRaised);
+    document.getElementById('stat-donors').textContent = '500+';
+
+    // Featured NGOs (first 3)
+    const featuredNGOsEl = document.getElementById('featured-ngos');
+    const featNGOs = ngoRes.ngos.slice(0, 3);
+    if (featNGOs.length) {
+      featuredNGOsEl.innerHTML = featNGOs.map(renderNGOCard).join('');
+    } else {
+      renderEmpty(featuredNGOsEl, '🏢', 'No verified NGOs yet', 'Check back soon!');
+    }
+
+    // Featured Campaigns (first 3)
+    const featuredCampaignsEl = document.getElementById('featured-campaigns');
+    const featCampaigns = campaignRes.campaigns.slice(0, 3);
+    if (featCampaigns.length) {
+      featuredCampaignsEl.innerHTML = featCampaigns.map(renderCampaignCard).join('');
+    } else {
+      renderEmpty(featuredCampaignsEl, '🎯', 'No active campaigns yet', 'Check back soon!');
+    }
+  } catch (err) {
+    console.error('Failed to load homepage data:', err);
+  }
+});
+</script>
+</body>
+</html>

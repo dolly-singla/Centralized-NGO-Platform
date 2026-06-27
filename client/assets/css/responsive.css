@@ -1,0 +1,57 @@
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Large Tablets & Small Desktops */
+@media (max-width: 1024px) {
+  .hero-section { padding: 80px 0 60px; }
+  .hero-section h1 { font-size: 2.5rem; }
+  section { padding: 60px 0; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .hero-section { padding: 60px 0 40px; text-align: center; }
+  .hero-section p { margin: 0 auto 1.5rem; }
+  .hero-section .btn { width: 100%; margin-bottom: .5rem; }
+
+  .stats-section .col-md-3 { border-right: none; border-bottom: 1px solid var(--border); }
+
+  section { padding: 50px 0; }
+  .section-header h2 { font-size: 1.6rem; }
+
+  .dashboard-content { padding: 1rem; }
+  .dashboard-header { padding: 1rem; }
+
+  .dashboard-stat-card { padding: 1.2rem; }
+  .stat-value { font-size: 1.5rem; }
+
+  .auth-card { margin: 1rem; }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .hero-section h1 { font-size: 1.9rem; }
+  .navbar-brand { font-size: 1.2rem; }
+
+  .stat-number { font-size: 2.2rem; }
+
+  .card { margin-bottom: 1rem; }
+
+  .dashboard-main { margin-left: 0; }
+
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+    top: 70px;
+  }
+
+  .toast-notification { min-width: unset; width: 100%; }
+}
+
+/* Print */
+@media print {
+  .sidebar, .dashboard-header, .navbar, footer { display: none; }
+  .dashboard-main { margin-left: 0; }
+  .dashboard-content { padding: 0; }
+}

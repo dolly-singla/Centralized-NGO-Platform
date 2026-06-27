@@ -1,0 +1,13 @@
+{
+  "name": "centralized-ngo-platform",
+  "version": "1.0.0",
+  "description": "Centralized NGO Management & Donation Platform",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "install:server": "cd server && npm install",
+    "seed": "cd server && node seed.js"
+  },
+  "keywords": ["ngo", "donation", "platform", "nodejs", "mongodb"],
+  "author": "NGOConnect Team",
+  "license": "MIT"
+}
