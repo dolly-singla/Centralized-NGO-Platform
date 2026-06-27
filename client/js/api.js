@@ -1,7 +1,7 @@
 // ============================================================
 // API CONFIGURATION
 // ============================================================
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://centralized-ngo-platform.vercel.app/api';
 
 // ============================================================
 // HTTP REQUEST HELPER
