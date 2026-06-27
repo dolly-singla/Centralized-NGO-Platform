@@ -1,369 +1,603 @@
-# NGOConnect — Centralized NGO Management & Donation Platform
+# 🤝 NGOConnect — Centralized NGO Management & Donation Platform
 
-A full-stack web application that connects NGOs, donors, and administrators on one transparent platform.
+<div align="center">
+
+![NGOConnect Banner](https://img.shields.io/badge/NGOConnect-Platform-2563eb?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDIgMC04LTMuNTgtOC04czMuNTgtOCA4LTggOCAzLjU4IDggOC0zLjU4IDgtOCA4eiIvPjwvc3ZnPg==)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-4.x-000000?style=for-the-badge&logo=express&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+**A production-ready full-stack web platform connecting NGOs, donors, and administrators through verified profiles, campaign fundraising, and transparent donation tracking.**
+
+[🌐 Live Demo](#) · [📖 Documentation](#table-of-contents) · [🐛 Report Bug](https://github.com/yourusername/centralized-ngo-platform/issues) · [✨ Request Feature](https://github.com/yourusername/centralized-ngo-platform/issues)
+
+</div>
 
 ---
 
-## Project Overview
+## 📋 Table of Contents
 
-NGOConnect solves real problems in the NGO ecosystem:
+- [About the Project](#-about-the-project)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [MongoDB Setup](#mongodb-setup)
+  - [Running Locally](#running-locally)
+- [API Reference](#-api-reference)
+- [User Roles & Permissions](#-user-roles--permissions)
+- [Deployment](#-deployment)
+  - [Deploy Backend on Vercel](#deploy-backend-on-vercel)
+  - [Deploy Frontend on Vercel](#deploy-frontend-on-vercel)
+- [Screenshots](#-screenshots)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Contact](#-contact)
 
-| Problem | Solution |
+---
+
+## 🌟 About the Project
+
+NGOConnect solves critical problems in the NGO ecosystem:
+
+| ❌ Problem | ✅ Solution |
 |---|---|
-| NGOs lack digital presence | Profile pages, logos, descriptions |
-| NGOs struggle to fundraise | Campaign management with progress tracking |
-| Donors can't identify genuine NGOs | Admin-verified badge system |
-| No campaign management system | Full CRUD campaigns with images & deadlines |
-| Admins need verification tools | Admin dashboard with verify/revoke controls |
-| Donors need transparency | Real-time donation amounts, progress bars |
+| NGOs lack digital presence | Professional profile pages with logo, description & category |
+| NGOs struggle to raise funds | Full campaign management with real-time progress tracking |
+| Donors can't verify genuine NGOs | Admin-controlled verification badge system |
+| No centralized campaign system | CRUD campaigns with image uploads & deadlines |
+| Admins need management tools | Powerful admin dashboard with full platform control |
+| Donors need transparency | Live donation amounts, progress bars, donation history |
 
 ---
 
-## Features
+## ✨ Features
 
-### Public Website
-- Responsive landing page with stats, featured NGOs & campaigns
+### 🌐 Public Website
+- Responsive landing page with live statistics
 - Browse & search NGOs by name, category, verification status
-- Campaign detail pages with donation progress
-- NGO detail pages with active campaigns
-- About page with mission, vision, contact form
+- Campaign detail pages with donation progress bars
+- NGO detail pages showing active campaigns
+- About page with mission, vision & contact form
 
-### Authentication
-- JWT-based auth with secure token storage
-- bcrypt password hashing (12 rounds)
-- Role-based access control (Admin / NGO / Donor)
-- Protected dashboard routes
+### 🔐 Authentication
+- JWT-based authentication with secure token storage
+- bcrypt password hashing (12 salt rounds)
+- Role-based access control — Admin / NGO / Donor
+- Protected dashboard routes with middleware
 
-### Donor Dashboard
-- Donation history with campaign & NGO details
-- Favourite NGOs management
-- Total donation stats
+### 💝 Donor Dashboard
+- Personal donation history with campaign & NGO details
+- Favourite NGOs management (add/remove)
+- Total donation statistics overview
 
-### NGO Dashboard
-- Create, edit, delete campaigns (with image uploads)
-- View total raised amount per campaign
-- Manage NGO profile (logo, description, registration)
+### 🏢 NGO Dashboard
+- Create, edit, and delete campaigns with image uploads
+- Real-time raised amount tracking per campaign
+- Complete NGO profile management (logo, description, registration)
 - Verification status indicator
 
-### Admin Dashboard
-- Platform-wide statistics
-- View all users, NGOs, campaigns
-- Verify or revoke NGO verification
-- Remove NGOs (cascades campaign deletion)
+### 🛡️ Admin Dashboard
+- Platform-wide statistics (users, NGOs, campaigns, donations)
+- View and manage all registered users
+- Verify or revoke NGO verification badges
+- Remove NGOs with cascading campaign cleanup
 
 ---
 
-## Tech Stack
+## 🛠 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | HTML5, CSS3, Bootstrap 5, Vanilla JS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas + Mongoose |
-| Auth | JWT, bcryptjs |
-| File Upload | Multer |
-| Deployment | Netlify/Vercel (frontend), Render (backend), MongoDB Atlas (DB) |
+### Frontend
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white)
+
+### Backend
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat&logo=express&logoColor=white)
+
+### Database
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)
+![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=flat&logo=mongoose&logoColor=white)
+
+### Security
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat&logo=jsonwebtokens&logoColor=white)
+![bcrypt](https://img.shields.io/badge/bcrypt-003A70?style=flat)
+
+### Deployment
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat&logo=mongodb&logoColor=white)
 
 ---
 
-## Folder Structure
+## 📁 Project Structure
 
 ```
 Centralized-NGO-Platform/
 │
-├── client/                        # Frontend (static files)
-│   ├── assets/
-│   │   ├── css/
-│   │   │   ├── style.css          # Global styles
-│   │   │   ├── dashboard.css      # Dashboard layout
-│   │   │   ├── forms.css          # Auth form styles
-│   │   │   └── responsive.css     # Media queries
-│   │   └── images/
-│   ├── js/
-│   │   ├── api.js                 # Centralized API calls
-│   │   ├── auth.js                # Auth state, login/register
-│   │   ├── campaign.js            # Campaign detail & donation
-│   │   ├── dashboard.js           # All 3 dashboards
-│   │   ├── donation.js            # Donation helpers
-│   │   ├── ngo.js                 # NGO listing & details
-│   │   └── utils.js               # Helpers, toasts, formatters
-│   ├── pages/
-│   │   ├── about.html
-│   │   ├── admin-dashboard.html
-│   │   ├── campaign-details.html
-│   │   ├── donor-dashboard.html
-│   │   ├── login.html
-│   │   ├── ngo-dashboard.html
-│   │   ├── ngo-details.html
-│   │   ├── ngos.html
-│   │   └── register.html
-│   └── index.html                 # Homepage
+├── 📁 client/                          # Frontend (Static Files)
+│   ├── 📁 assets/
+│   │   └── 📁 css/
+│   │       ├── style.css               # Global styles & variables
+│   │       ├── dashboard.css           # Dashboard sidebar & layout
+│   │       ├── forms.css               # Auth form styles
+│   │       └── responsive.css          # Media queries
+│   │
+│   ├── 📁 js/
+│   │   ├── api.js                      # Centralized API calls (all endpoints)
+│   │   ├── auth.js                     # Auth state, login, register, JWT
+│   │   ├── campaign.js                 # Campaign detail page & donations
+│   │   ├── dashboard.js                # All 3 dashboard controllers
+│   │   ├── donation.js                 # Donation row render helper
+│   │   ├── ngo.js                      # NGO listing & detail pages
+│   │   └── utils.js                    # Helpers, toasts, formatters
+│   │
+│   ├── 📁 pages/
+│   │   ├── about.html                  # About, mission, vision, contact
+│   │   ├── admin-dashboard.html        # Admin panel (verify NGOs, manage users)
+│   │   ├── campaign-details.html       # Campaign info + donate widget
+│   │   ├── donor-dashboard.html        # Donor history & favourites
+│   │   ├── login.html                  # Login page
+│   │   ├── ngo-dashboard.html          # NGO campaign management
+│   │   ├── ngo-details.html            # NGO public profile
+│   │   ├── ngos.html                   # NGO listing with filters
+│   │   └── register.html               # Registration page
+│   │
+│   ├── index.html                      # Homepage
+│   └── vercel.json                     # Vercel frontend config
 │
-└── server/                        # Backend (Node.js + Express)
-    ├── config/
-    │   └── db.js                  # MongoDB connection
-    ├── controllers/
-    │   ├── adminController.js
-    │   ├── authController.js
-    │   ├── campaignController.js
-    │   ├── donationController.js
-    │   └── ngoController.js
-    ├── middleware/
-    │   ├── auth.js                # JWT protect + authorize
-    │   ├── errorHandler.js        # Centralized error handling
-    │   └── upload.js              # Multer file upload
-    ├── models/
-    │   ├── Campaign.js
-    │   ├── Donation.js
-    │   ├── Favourite.js
-    │   ├── NGO.js
-    │   └── User.js
-    ├── routes/
-    │   ├── adminRoutes.js
-    │   ├── authRoutes.js
-    │   ├── campaignRoutes.js
-    │   ├── donationRoutes.js
-    │   └── ngoRoutes.js
-    ├── utils/
-    │   └── generateToken.js
-    ├── uploads/                   # Uploaded images (gitignored)
-    ├── seed.js                    # Create initial admin user
-    ├── server.js                  # Entry point
-    └── package.json
+├── 📁 server/                          # Backend (Node.js + Express)
+│   ├── 📁 config/
+│   │   └── db.js                       # MongoDB Atlas connection
+│   │
+│   ├── 📁 controllers/
+│   │   ├── adminController.js          # Admin stats, verify, remove NGO
+│   │   ├── authController.js           # Register, login, get profile
+│   │   ├── campaignController.js       # Campaign CRUD
+│   │   ├── donationController.js       # Donate, history, favourites
+│   │   └── ngoController.js            # NGO list, detail, update profile
+│   │
+│   ├── 📁 middleware/
+│   │   ├── auth.js                     # JWT protect + role authorize
+│   │   ├── errorHandler.js             # Centralized error handling
+│   │   └── upload.js                   # Multer file upload config
+│   │
+│   ├── 📁 models/
+│   │   ├── Campaign.js                 # Campaign schema
+│   │   ├── Donation.js                 # Donation schema
+│   │   ├── Favourite.js                # Donor-NGO favourite schema
+│   │   ├── NGO.js                      # NGO schema
+│   │   └── User.js                     # User schema with bcrypt hook
+│   │
+│   ├── 📁 routes/
+│   │   ├── adminRoutes.js              # /api/admin/*
+│   │   ├── authRoutes.js               # /api/auth/*
+│   │   ├── campaignRoutes.js           # /api/campaigns/*
+│   │   ├── donationRoutes.js           # /api/donations/*
+│   │   └── ngoRoutes.js                # /api/ngos/*
+│   │
+│   ├── 📁 utils/
+│   │   └── generateToken.js            # JWT token generator
+│   │
+│   ├── 📁 uploads/                     # Uploaded images (gitignored)
+│   ├── .env.example                    # Environment variable template
+│   ├── seed.js                         # Creates first admin user
+│   ├── server.js                       # App entry point
+│   ├── package.json                    # Dependencies
+│   └── vercel.json                     # Vercel backend config
+│
+├── .gitignore
+├── package.json                        # Root scripts
+└── README.md
 ```
 
 ---
 
-## Installation & Setup
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js v18+
-- npm v9+
-- MongoDB Atlas account (free tier works)
-- Git
 
-### 1. Clone the Repository
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) v18 or higher
+- [npm](https://www.npmjs.com/) v9 or higher
+- [Git](https://git-scm.com/)
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) account (free tier)
+- A code editor like [VS Code](https://code.visualstudio.com/)
+
+### Installation
+
+**1. Clone the repository**
 ```bash
 git clone https://github.com/yourusername/centralized-ngo-platform.git
 cd centralized-ngo-platform
 ```
 
-### 2. Install Backend Dependencies
+**2. Install backend dependencies**
 ```bash
 cd server
 npm install
 ```
 
-### 3. Configure Environment Variables
+### Environment Variables
+
+**3. Create your `.env` file**
+
 ```bash
-cp .env.example .env
+# Linux / macOS
+cp server/.env.example server/.env
+
+# Windows PowerShell
+copy server\.env.example server\.env
 ```
 
-Edit `.env` with your values:
+**4. Fill in your `.env` values**
+
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/ngo-platform?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_long_random_secret_string
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/ngo-platform?retryWrites=true&w=majority
+JWT_SECRET=your_super_secret_key_minimum_32_characters_long
 JWT_EXPIRES_IN=7d
 NODE_ENV=development
-CLIENT_URL=http://localhost:3000
+CLIENT_URL=http://127.0.0.1:5500
 ```
 
-### 4. MongoDB Atlas Setup
+> ⚠️ Never commit your `.env` file. It is already listed in `.gitignore`.
 
-1. Go to [mongodb.com/atlas](https://www.mongodb.com/atlas)
-2. Create a free cluster
-3. Create a database user under **Database Access**
-4. Allow your IP under **Network Access** (or `0.0.0.0/0` for development)
-5. Click **Connect → Connect your application** and copy the connection string
-6. Replace `<user>` and `<password>` in your `.env` MONGO_URI
+### MongoDB Setup
 
-### 5. Seed Admin User
+**5. Set up MongoDB Atlas**
+
+1. Go to [mongodb.com/atlas](https://www.mongodb.com/atlas) and create a free account
+2. Click **Create a New Cluster** → choose free tier (M0)
+3. Go to **Database Access** → **Add New Database User**
+   - Set a username and strong password
+   - Role: **Read and write to any database**
+4. Go to **Network Access** → **Add IP Address**
+   - For development: Add your current IP
+   - For production: Click **Allow Access from Anywhere** (`0.0.0.0/0`)
+5. Go to **Database** → **Connect** → **Connect your application**
+6. Copy the connection string and paste it in your `.env` as `MONGO_URI`
+7. Replace `<username>` and `<password>` with your credentials
+
+### Running Locally
+
+**6. Seed the admin user**
 ```bash
 cd server
 node seed.js
 ```
 
-This creates:
-- **Email:** `admin@ngoconnect.in`
-- **Password:** `admin123456`
+Output:
+```
+✅ Admin created successfully!
+   Email: admin@ngoconnect.in
+   Password: admin123456
+```
 
-> ⚠️ Change the admin password after first login in production!
+**7. Start the backend server**
 
-### 6. Start the Backend
 ```bash
-# Development (with auto-reload)
+# Development (auto-reload)
 npm run dev
 
 # Production
 npm start
 ```
 
-Server starts at: `http://localhost:5000`
+Backend runs at: `http://localhost:5000`
 
-### 7. Run the Frontend
+**8. Start the frontend**
 
-**Option A — Simple (open directly):**
+Open a new terminal:
+
 ```bash
-# Just open client/index.html in your browser
-open client/index.html
-```
-
-**Option B — Local server (recommended to avoid CORS issues):**
-```bash
-# Using Python
-cd client && python3 -m http.server 3000
-
-# Or using Node.js http-server
+# Using Node http-server
 npx http-server client -p 3000
 
-# Or using VS Code Live Server extension
+# Using Python
+cd client && python -m http.server 3000
 ```
 
-Frontend runs at: `http://localhost:3000`
+Or use **VS Code Live Server** extension:
+- Right-click `client/index.html` → **Open with Live Server**
+- Opens at `http://127.0.0.1:5500`
+
+**9. Open in browser**
+
+```
+http://localhost:3000
+```
 
 ---
 
-## Environment Variables
+## 📡 API Reference
 
-| Variable | Description | Example |
-|---|---|---|
-| `PORT` | Backend server port | `5000` |
-| `MONGO_URI` | MongoDB Atlas connection string | `mongodb+srv://...` |
-| `JWT_SECRET` | Secret key for JWT signing | `your-long-random-secret` |
-| `JWT_EXPIRES_IN` | JWT token expiry | `7d` |
-| `NODE_ENV` | Environment mode | `development` or `production` |
-| `CLIENT_URL` | Frontend URL for CORS | `http://localhost:3000` |
+### Base URL
+```
+http://localhost:5000/api
+```
+
+### Authentication Endpoints
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `POST` | `/auth/register` | Public | Register a new user |
+| `POST` | `/auth/login` | Public | Login and receive JWT token |
+| `GET` | `/auth/profile` | Private | Get logged-in user profile |
+
+**Register Request Body:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "role": "donor",
+  "phone": "+91 98765 43210",
+  "city": "Mumbai"
+}
+```
+
+**Login Response:**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": {
+    "id": "64f...",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "donor"
+  }
+}
+```
 
 ---
 
-## API Reference
+### NGO Endpoints
 
-### Authentication
 | Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register new user |
-| POST | `/api/auth/login` | Public | Login & get JWT |
-| GET | `/api/auth/profile` | Private | Get current user profile |
+|--------|----------|--------|-------------|
+| `GET` | `/ngos` | Public | Get all NGOs (supports filters) |
+| `GET` | `/ngos/:id` | Public | Get single NGO + its campaigns |
+| `PUT` | `/ngos/profile` | NGO only | Create or update NGO profile |
 
-### NGOs
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| GET | `/api/ngos` | Public | List all NGOs (with filters) |
-| GET | `/api/ngos/:id` | Public | Get NGO + its campaigns |
-| PUT | `/api/ngos/profile` | NGO only | Create/update NGO profile |
-
-### Campaigns
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| GET | `/api/campaigns` | Public | List all campaigns |
-| GET | `/api/campaigns/:id` | Public | Get campaign details |
-| POST | `/api/campaigns` | NGO only | Create campaign |
-| PUT | `/api/campaigns/:id` | NGO only | Update campaign |
-| DELETE | `/api/campaigns/:id` | NGO only | Delete campaign |
-
-### Donations
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/api/donations` | Donor only | Make a donation |
-| GET | `/api/donations/history` | Donor only | Get donation history |
-| POST | `/api/donations/favourite` | Donor only | Toggle NGO favourite |
-| GET | `/api/donations/favourites` | Donor only | Get favourite NGOs |
-
-### Admin
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| GET | `/api/admin/dashboard` | Admin only | Platform statistics |
-| GET | `/api/admin/users` | Admin only | All users |
-| GET | `/api/admin/ngos` | Admin only | All NGOs |
-| GET | `/api/admin/campaigns` | Admin only | All campaigns |
-| PUT | `/api/admin/verify/:id` | Admin only | Verify/revoke NGO |
-| DELETE | `/api/admin/remove-ngo/:id` | Admin only | Remove NGO |
+**Query Parameters for GET /ngos:**
+```
+?search=education       # Search by name or description
+?category=Healthcare    # Filter by category
+?verified=true          # Show only verified NGOs
+```
 
 ---
 
-## User Roles & Permissions
+### Campaign Endpoints
 
-| Feature | Admin | NGO | Donor | Public |
-|---|---|---|---|---|
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `GET` | `/campaigns` | Public | Get all campaigns |
+| `GET` | `/campaigns/:id` | Public | Get single campaign details |
+| `POST` | `/campaigns` | NGO only | Create a new campaign |
+| `PUT` | `/campaigns/:id` | NGO only | Update a campaign |
+| `DELETE` | `/campaigns/:id` | NGO only | Delete a campaign |
+
+---
+
+### Donation Endpoints
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `POST` | `/donations` | Donor only | Make a donation |
+| `GET` | `/donations/history` | Donor only | Get donation history |
+| `POST` | `/donations/favourite` | Donor only | Toggle NGO favourite |
+| `GET` | `/donations/favourites` | Donor only | Get favourite NGOs |
+
+**Donation Request Body:**
+```json
+{
+  "campaignId": "64f...",
+  "amount": 500
+}
+```
+
+---
+
+### Admin Endpoints
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `GET` | `/admin/dashboard` | Admin only | Platform statistics |
+| `GET` | `/admin/users` | Admin only | All registered users |
+| `GET` | `/admin/ngos` | Admin only | All NGOs |
+| `GET` | `/admin/campaigns` | Admin only | All campaigns |
+| `PUT` | `/admin/verify/:id` | Admin only | Verify / revoke NGO |
+| `DELETE` | `/admin/remove-ngo/:id` | Admin only | Remove NGO + campaigns |
+
+> All private endpoints require: `Authorization: Bearer <token>` header
+
+---
+
+## 👥 User Roles & Permissions
+
+| Feature | 🛡️ Admin | 🏢 NGO | 💝 Donor | 🌐 Public |
+|---------|----------|--------|---------|---------|
 | Browse NGOs & Campaigns | ✅ | ✅ | ✅ | ✅ |
-| Register / Login | ✅ | ✅ | ✅ | — |
-| Create Campaigns | ❌ | ✅ | ❌ | ❌ |
+| View NGO & Campaign Details | ✅ | ✅ | ✅ | ✅ |
+| Register & Login | ✅ | ✅ | ✅ | — |
+| Create / Edit Campaigns | ❌ | ✅ | ❌ | ❌ |
 | Make Donations | ❌ | ❌ | ✅ | ❌ |
-| Verify NGOs | ✅ | ❌ | ❌ | ❌ |
+| Manage Favourite NGOs | ❌ | ❌ | ✅ | ❌ |
+| Verify / Revoke NGOs | ✅ | ❌ | ❌ | ❌ |
 | Remove NGOs | ✅ | ❌ | ❌ | ❌ |
 | View All Users | ✅ | ❌ | ❌ | ❌ |
-| Manage Favourites | ❌ | ❌ | ✅ | ❌ |
+| View Platform Stats | ✅ | ❌ | ❌ | ❌ |
 
 ---
 
-## Deployment
+## 🔑 Default Credentials
 
-### Backend — Render
-
-1. Push code to GitHub
-2. Go to [render.com](https://render.com) → New Web Service
-3. Connect your GitHub repo
-4. Set:
-   - **Root Directory:** `server`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-5. Add all environment variables from `.env`
-6. Deploy!
-
-### Frontend — Netlify
-
-1. Go to [netlify.com](https://netlify.com) → Add New Site → Import from Git
-2. Set:
-   - **Base directory:** `client`
-   - **Publish directory:** `client` (no build needed)
-3. Deploy!
-4. Update `API_BASE` in `client/js/api.js` to your Render backend URL
-
-### Frontend — Vercel
-
-```bash
-npm install -g vercel
-cd client
-vercel --prod
-```
-
-### After Deployment
-- Update `CLIENT_URL` in backend env vars to your Netlify/Vercel URL
-- Update `API_BASE` in `client/js/api.js` to your Render URL
-- Run the seed script against your production MongoDB
-
----
-
-## Security Features
-
-- JWT tokens with configurable expiry
-- Passwords hashed with bcrypt (12 salt rounds)
-- Role-based access control (RBAC) on every protected route
-- Input validation on all API endpoints
-- Centralized error handling (no stack traces in production)
-- CORS restricted to configured client URL
-- File upload validation (type + size limits)
-- Sensitive fields excluded from API responses
-
----
-
-## Default Credentials (after seeding)
+After running `node seed.js`:
 
 | Role | Email | Password |
-|---|---|---|
-| Admin | admin@ngoconnect.in | admin123456 |
+|------|-------|----------|
+| **Admin** | admin@ngoconnect.in | admin123456 |
 
-> Register new NGO and Donor accounts through the `/pages/register.html` page.
+> ⚠️ Change the admin password immediately after first login in production!
+
+Register NGO and Donor accounts through the `/pages/register.html` page.
+
+---
+
+## ☁️ Deployment
+
+### Step 1 — Push to GitHub
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/yourusername/centralized-ngo-platform.git
+git branch -M main
+git push -u origin main
+```
+
+### Step 2 — Add vercel.json files
+
+**`server/vercel.json`**
+```json
+{
+  "version": 2,
+  "builds": [{ "src": "server.js", "use": "@vercel/node" }],
+  "routes": [{ "src": "/(.*)", "dest": "server.js" }]
+}
+```
+
+**`client/vercel.json`**
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+### Step 3 — Update server.js for Vercel
+
+Replace `app.listen(...)` with:
+```javascript
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+module.exports = app;
+```
+
+### Deploy Backend on Vercel
+
+1. Go to [vercel.com](https://vercel.com) → **Add New Project**
+2. Import your GitHub repository
+3. Set **Root Directory** → `server`
+4. Add Environment Variables:
+
+| Key | Value |
+|-----|-------|
+| `MONGO_URI` | Your MongoDB Atlas URI |
+| `JWT_SECRET` | Your secret key |
+| `JWT_EXPIRES_IN` | `7d` |
+| `NODE_ENV` | `production` |
+| `CLIENT_URL` | `*` (update after frontend deploys) |
+
+5. Click **Deploy**
+6. Copy the backend URL (e.g. `https://ngo-backend.vercel.app`)
+
+### Deploy Frontend on Vercel
+
+1. Update `API_BASE` in `client/js/api.js`:
+```javascript
+const API_BASE = 'https://ngo-backend.vercel.app/api';
+```
+
+2. Push the change:
+```bash
+git add . && git commit -m "Update API URL" && git push
+```
+
+3. Go to [vercel.com](https://vercel.com) → **Add New Project** again
+4. Import the **same repo**
+5. Set **Root Directory** → `client`
+6. Click **Deploy**
+7. Copy your frontend URL (e.g. `https://ngo-platform.vercel.app`)
+
+### Final Step — Update CORS
+
+Go to your backend project on Vercel → **Settings** → **Environment Variables**:
+- Update `CLIENT_URL` to your frontend URL
+- Click **Redeploy**
+
+### MongoDB Atlas — Allow All IPs
+1. MongoDB Atlas → **Network Access**
+2. **Add IP Address** → **Allow Access from Anywhere** (`0.0.0.0/0`)
+3. Confirm
 
 ---
 
-## License
+## 🔒 Security Features
 
-MIT License — free to use for personal and commercial projects.
+- ✅ Passwords hashed with **bcrypt** (12 salt rounds)
+- ✅ **JWT tokens** with configurable expiry
+- ✅ **Role-based access control** on every protected route
+- ✅ Input validation on all API endpoints
+- ✅ Centralized error handling (no stack traces in production)
+- ✅ **CORS** restricted to configured client URL
+- ✅ File upload validation (type & 5MB size limit)
+- ✅ Sensitive fields excluded from all API responses
+- ✅ Environment variables for all secrets
 
 ---
+
+## 🤝 Contributing
+
+Contributions are welcome and appreciated!
+
+1. Fork the repository
+2. Create your feature branch
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Commit your changes
+   ```bash
+   git commit -m 'Add some AmazingFeature'
+   ```
+4. Push to the branch
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+## 📬 Contact
+
+**Project Maintainer** — [Your Name](https://github.com/yourusername)
+
+📧 Email: your.email@example.com  
+🔗 GitHub: [@yourusername](https://github.com/yourusername)  
+🌐 Live Demo: [https://ngo-platform.vercel.app](#)
+
+---
+
+<div align="center">
 
 Built with ❤️ for social good.
-#   C e n t r a l i z e d - N G O - P l a t f o r m  
- 
+
+⭐ Star this repo if you found it helpful!
+
+</div>
